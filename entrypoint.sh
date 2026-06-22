@@ -2,11 +2,11 @@
 set -e
 
 #/*
-# * This script is based on TangoMan Shoe Shell Microframework version 0.1.0-xs
+# * This script is based on TangoMan Shoe Shell Microframework
 # *
 # * This file is distributed under to the MIT license.
 # *
-# * Copyright (c) 2025 "Matthias Morin" <mat@tangoman.io>
+# * Copyright (c) 2026 "Matthias Morin" <mat@tangoman.io>
 # *
 # * Permission is hereby granted, free of charge, to any person obtaining a copy
 # * of this software and associated documentation files (the "Software"), to deal
@@ -35,26 +35,26 @@ set -e
 # * Run Continuous Integration
 # *
 # * @author  "Matthias Morin" <mat@tangoman.io>
-# * @version 0.1.0
+# * @version 0.2.0
 # * @link    https://github.com/TangoMan75/makefile-generator
 # */
 
 ## Install git hooks
 hooks() {
-    echo_info 'rm -fr .git/hooks\n'
+    _echo_info 'rm -fr .git/hooks\n'
     rm -fr .git/hooks
 
-    echo_info 'cp -r .githooks .git/hooks\n'
+    _echo_info 'cp -r .githooks .git/hooks\n'
     cp -r .githooks .git/hooks
 
-    echo_info 'chmod +x .git/hooks/*\n'
+    _echo_info 'chmod +x .git/hooks/*\n'
     chmod +x .git/hooks/*
 }
 
 ## Sniff errors with linter
 lint() {
     if [ ! -x "$(command -v shellcheck)" ]; then
-        echo_error "\"$(basename "${0}")\" requires shellcheck, try: 'sudo apt-get install -y shellcheck'\n"
+        _echo_error "\"$(basename "${0}")\" requires shellcheck, try: 'sudo apt-get install -y shellcheck'\n"
         return 1
     fi
 
@@ -64,7 +64,7 @@ lint() {
         ./tests/test_entrypoint.sh \
         ./tests/test_install.sh;
     do
-        echo_info "shellcheck \"${FILE}\"\n"
+        _echo_info "shellcheck \"${FILE}\"\n"
         shellcheck "${FILE}"
     done
 }
@@ -72,19 +72,19 @@ lint() {
 ## Install bash_unit framework from github
 bash_unit() {
     if [ -x "$(command -v wget)" ]; then
-        echo_info 'wget -q https://raw.githubusercontent.com/pgrange/bash_unit/master/bash_unit -O ./tests/bash_unit\n'
+        _echo_info 'wget -q https://raw.githubusercontent.com/pgrange/bash_unit/master/bash_unit -O ./tests/bash_unit\n'
         wget -q https://raw.githubusercontent.com/pgrange/bash_unit/master/bash_unit -O ./tests/bash_unit
     elif [ -x "$(command -v curl)" ]; then
 
-        echo_info 'curl -fsSL https://raw.githubusercontent.com/pgrange/bash_unit/master/bash_unit --output ./tests/bash_unit\n'
+        _echo_info 'curl -fsSL https://raw.githubusercontent.com/pgrange/bash_unit/master/bash_unit --output ./tests/bash_unit\n'
         curl -fsSL https://raw.githubusercontent.com/pgrange/bash_unit/master/bash_unit --output ./tests/bash_unit
     else
 
-        echo_error "\"$(basename "${0}")\" requires curl or wget, try: 'sudo apt-get install -y curl'\n"
+        _echo_error "\"$(basename "${0}")\" requires curl or wget, try: 'sudo apt-get install -y curl'\n"
         return 1
     fi
 
-    echo_info 'chmod +x ./tests/bash_unit\n'
+    _echo_info 'chmod +x ./tests/bash_unit\n'
     chmod +x ./tests/bash_unit
 }
 
@@ -92,7 +92,7 @@ bash_unit() {
 tests() {
     find ./tests -maxdepth 3 -type f -name 'test_*.sh' | sort -t '\0' -n | while read -r FILE
     do
-        echo_info "./tests/bash_unit -f tap \"${FILE}\"\n"
+        _echo_info "./tests/bash_unit -f tap \"${FILE}\"\n"
         ./tests/bash_unit -f tap "${FILE}"
     done
 }
@@ -100,44 +100,44 @@ tests() {
 ## Run tests in Alpine Linux Docker container
 alpine() {
     if [ ! -x "$(command -v docker)" ]; then
-        echo_error "\"$(basename "${0}")\" requires docker, try 'sudo apt-get install -y docker.io'\n"
+        _echo_error "\"$(basename "${0}")\" requires docker, try 'sudo apt-get install -y docker.io'\n"
         return 1
     fi
 
-    echo_info "docker run -it --rm --volume=\"$(pwd):/home:ro\" --workdir=\"/home\" alpine ./entrypoint.sh tests\n"
+    _echo_info "docker run -it --rm --volume=\"$(pwd):/home:ro\" --workdir=\"/home\" alpine ./entrypoint.sh tests\n"
     docker run -it --rm --volume="$(pwd):/home:ro" --workdir="/home" alpine ./entrypoint.sh tests
 }
 
 ## Run tests in Busybox Linux Docker container
 busybox() {
     if [ ! -x "$(command -v docker)" ]; then
-        echo_error "\"$(basename "${0}")\" requires docker, try 'sudo apt-get install -y docker.io'\n"
+        _echo_error "\"$(basename "${0}")\" requires docker, try 'sudo apt-get install -y docker.io'\n"
         return 1
     fi
 
-    echo_info "docker run -it --rm --volume=\"$(pwd):/home:ro\" --workdir=\"/home\" busybox ./entrypoint.sh tests\n"
+    _echo_info "docker run -it --rm --volume=\"$(pwd):/home:ro\" --workdir=\"/home\" busybox ./entrypoint.sh tests\n"
     docker run -it --rm --volume="$(pwd):/home:ro" --workdir="/home" busybox ./entrypoint.sh tests
 }
 
 ## Run tests in MacOS Docker container
 macos() {
     if [ ! -x "$(command -v docker)" ]; then
-        echo_error "\"$(basename "${0}")\" requires docker, try 'sudo apt-get install -y docker.io'\n"
+        _echo_error "\"$(basename "${0}")\" requires docker, try 'sudo apt-get install -y docker.io'\n"
         return 1
     fi
 
-    echo_info "docker run -it --rm --volume=\"$(pwd):/home:ro\" --workdir=\"/home\" macos ./entrypoint.sh tests\n"
+    _echo_info "docker run -it --rm --volume=\"$(pwd):/home:ro\" --workdir=\"/home\" macos ./entrypoint.sh tests\n"
     docker run -it --rm --volume="$(pwd):/home:ro" --workdir="/home" macos ./entrypoint.sh tests
 }
 
 ## Run tests in Ubuntu Linux Docker container
 ubuntu() {
     if [ ! -x "$(command -v docker)" ]; then
-        echo_error "\"$(basename "${0}")\" requires docker, try 'sudo apt-get install -y docker.io'\n"
+        _echo_error "\"$(basename "${0}")\" requires docker, try 'sudo apt-get install -y docker.io'\n"
         return 1
     fi
 
-    echo_info "docker run -it --rm --volume=\"$(pwd):/home:ro\" --workdir=\"/home\" ubuntu ./entrypoint.sh tests\n"
+    _echo_info "docker run -it --rm --volume=\"$(pwd):/home:ro\" --workdir=\"/home\" ubuntu ./entrypoint.sh tests\n"
     docker run -it --rm --volume="$(pwd):/home:ro" --workdir="/home" ubuntu ./entrypoint.sh tests
 }
 
@@ -152,26 +152,25 @@ ubuntu() {
     ALERT_PRIMARY='\033[1;104;97m'; ALERT_SECONDARY='\033[1;45;97m'; ALERT_SUCCESS='\033[1;42;97m'; ALERT_DANGER='\033[1;41;97m'; ALERT_WARNING='\033[1;43;97m'; ALERT_INFO='\033[1;44;97m'; ALERT_LIGHT='\033[1;47;90m'; ALERT_DARK='\033[1;40;37m';
 }
 
-echo_primary()   { printf "%b%b${DEFAULT}" "${PRIMARY}"   "${*}"; }
-echo_secondary() { printf "%b%b${DEFAULT}" "${SECONDARY}" "${*}"; }
-echo_success()   { printf "%b%b${DEFAULT}" "${SUCCESS}"   "${*}"; }
-echo_danger()    { printf "%b%b${DEFAULT}" "${DANGER}"    "${*}"; }
-echo_warning()   { printf "%b%b${DEFAULT}" "${WARNING}"   "${*}"; }
-echo_info()      { printf "%b%b${DEFAULT}" "${INFO}"      "${*}"; }
-echo_light()     { printf "%b%b${DEFAULT}" "${LIGHT}"     "${*}"; }
-echo_dark()      { printf "%b%b${DEFAULT}" "${DARK}"      "${*}"; }
+_echo_primary()   { printf "%b%b${DEFAULT}" "${PRIMARY}"   "${*}"; }
+_echo_secondary() { printf "%b%b${DEFAULT}" "${SECONDARY}" "${*}"; }
+_echo_success()   { printf "%b%b${DEFAULT}" "${SUCCESS}"   "${*}"; }
+_echo_danger()    { printf "%b%b${DEFAULT}" "${DANGER}"    "${*}"; }
+_echo_warning()   { printf "%b%b${DEFAULT}" "${WARNING}"   "${*}"; }
+_echo_info()      { printf "%b%b${DEFAULT}" "${INFO}"      "${*}"; }
+_echo_light()     { printf "%b%b${DEFAULT}" "${LIGHT}"     "${*}"; }
+_echo_dark()      { printf "%b%b${DEFAULT}" "${DARK}"      "${*}"; }
 
-echo_label()     { if [ $# -eq 2 ]; then printf "%b%-${1}s ${DEFAULT}" "${SUCCESS}" "$2"; else printf "%b%b ${DEFAULT}" "${SUCCESS}" "${*}"; fi }
-echo_error()     { printf "%berror: %b${DEFAULT}" "${DANGER}"  "${*}"; }
+_echo_error()     { printf "%berror: %b${DEFAULT}" "${DANGER}"  "${*}"; }
 
-alert_primary()   { printf "${NL}%b%64s${NL}%b %-63s${NL}%b%64s${NL}\n" "${ALERT_PRIMARY}"   '' "${ALERT_PRIMARY}"   "${*}" "${ALERT_PRIMARY}"   ''; }
-alert_secondary() { printf "${NL}%b%64s${NL}%b %-63s${NL}%b%64s${NL}\n" "${ALERT_SECONDARY}" '' "${ALERT_SECONDARY}" "${*}" "${ALERT_SECONDARY}" ''; }
-alert_success()   { printf "${NL}%b%64s${NL}%b %-63s${NL}%b%64s${NL}\n" "${ALERT_SUCCESS}"   '' "${ALERT_SUCCESS}"   "${*}" "${ALERT_SUCCESS}"   ''; }
-alert_danger()    { printf "${NL}%b%64s${NL}%b %-63s${NL}%b%64s${NL}\n" "${ALERT_DANGER}"    '' "${ALERT_DANGER}"    "${*}" "${ALERT_DANGER}"    ''; }
-alert_warning()   { printf "${NL}%b%64s${NL}%b %-63s${NL}%b%64s${NL}\n" "${ALERT_WARNING}"   '' "${ALERT_WARNING}"   "${*}" "${ALERT_WARNING}"   ''; }
-alert_info()      { printf "${NL}%b%64s${NL}%b %-63s${NL}%b%64s${NL}\n" "${ALERT_INFO}"      '' "${ALERT_INFO}"      "${*}" "${ALERT_INFO}"      ''; }
-alert_light()     { printf "${NL}%b%64s${NL}%b %-63s${NL}%b%64s${NL}\n" "${ALERT_LIGHT}"     '' "${ALERT_LIGHT}"     "${*}" "${ALERT_LIGHT}"     ''; }
-alert_dark()      { printf "${NL}%b%64s${NL}%b %-63s${NL}%b%64s${NL}\n" "${ALERT_DARK}"      '' "${ALERT_DARK}"      "${*}" "${ALERT_DARK}"      ''; }
+_alert_primary()   { printf "${NL}%b%64s${NL}%b %-63s${NL}%b%64s${NL}\n" "${ALERT_PRIMARY}"   '' "${ALERT_PRIMARY}"   "${*}" "${ALERT_PRIMARY}"   ''; }
+_alert_secondary() { printf "${NL}%b%64s${NL}%b %-63s${NL}%b%64s${NL}\n" "${ALERT_SECONDARY}" '' "${ALERT_SECONDARY}" "${*}" "${ALERT_SECONDARY}" ''; }
+_alert_success()   { printf "${NL}%b%64s${NL}%b %-63s${NL}%b%64s${NL}\n" "${ALERT_SUCCESS}"   '' "${ALERT_SUCCESS}"   "${*}" "${ALERT_SUCCESS}"   ''; }
+_alert_danger()    { printf "${NL}%b%64s${NL}%b %-63s${NL}%b%64s${NL}\n" "${ALERT_DANGER}"    '' "${ALERT_DANGER}"    "${*}" "${ALERT_DANGER}"    ''; }
+_alert_warning()   { printf "${NL}%b%64s${NL}%b %-63s${NL}%b%64s${NL}\n" "${ALERT_WARNING}"   '' "${ALERT_WARNING}"   "${*}" "${ALERT_WARNING}"   ''; }
+_alert_info()      { printf "${NL}%b%64s${NL}%b %-63s${NL}%b%64s${NL}\n" "${ALERT_INFO}"      '' "${ALERT_INFO}"      "${*}" "${ALERT_INFO}"      ''; }
+_alert_light()     { printf "${NL}%b%64s${NL}%b %-63s${NL}%b%64s${NL}\n" "${ALERT_LIGHT}"     '' "${ALERT_LIGHT}"     "${*}" "${ALERT_LIGHT}"     ''; }
+_alert_dark()      { printf "${NL}%b%64s${NL}%b %-63s${NL}%b%64s${NL}\n" "${ALERT_DARK}"      '' "${ALERT_DARK}"      "${*}" "${ALERT_DARK}"      ''; }
 
 #--------------------------------------------------
 # You do not need to worry about anything that's
@@ -190,6 +189,10 @@ help() {
 }
 
 #--------------------------------------------------
+
+_default() {
+    help
+}
 
 _print_title() {
     printf "${NL}${ALERT_PRIMARY}%64s${NL}${ALERT_PRIMARY} %-63s${NL}${ALERT_PRIMARY}%64s${NL}\n" '' "$1" '';
@@ -261,48 +264,70 @@ _get_padding() {
 
 #--------------------------------------------------
 
-_get_functions() {
+_get_functions_names() {
+    # Synopsis: _get_functions_names <SCRIPT_PATH> [GET_PRIVATE]
+    #   SCRIPT_PATH: The path to the input script.
+    #   GET_PRIVATE: (Optional) If set to 'true', retrieves private functions as well. Defaults to "false".
+
+    if [ -z "$1" ]; then _echo_error '_get_functions_names: some mandatory parameter is missing\n'; return 1; fi
+    if [ $# -gt 2 ]; then _echo_error "_get_functions_names: too many arguments ($#)\n"; return 1; fi
+
+    set -- "$(realpath "$1")" "${2:-false}"
+    if [ ! -f "$1" ]; then _echo_error "_get_functions_names: \"$1\" file not found\n"; return 1; fi
+
     # this regular expression matches functions with either bash or sh syntax
-    awk '/^(function )? *[a-zA-Z0-9_]+ *\(\) *\{/ {
-        sub("^function ",""); gsub("[ ()]","");   # remove leading "function ", round brackets and extra spaces
-        FUNCTION = substr($0, 1, index($0, "{")); # truncate string after opening curly brace
-        sub("{$", "", FUNCTION);                  # remove trailing curly brace
-        if (substr(PREV, 1, 3) == "## " && substr($0, 1, 1) != "_") print FUNCTION
-    } { PREV = $0 }' "$0"
+    awk -v GET_PRIVATE="$2" \
+    '/^(function +)?[a-zA-Z0-9_]+ *\(\)/ {          # matches a function (ignoring curly braces)
+        function_name=substr($0,1,index($0,"(")-1); # truncate string at opening round bracket
+        sub("^function ","",function_name);         # remove leading "function " if present
+        gsub(" +","",function_name);                # trim whitespaces
+        if (GET_PRIVATE == "true") {
+            print function_name
+        } else {
+            if (substr($0,1,1) != "_") print function_name
+        }
+    } {PREV = $0}' "$1"
 }
 
 #--------------------------------------------------
 
-_main() {
-    if [ $# -lt 1 ]; then
-        help
-        exit 0
-    fi
+## Shoe Light Kernel
+_kernel() {
+    # Check for duplicate function definitions
+    __functions_names__=$(_get_functions_names "$0" true)
+    for __function__ in ${__functions_names__}; do
+        if [ "$(printf "%s" "${__functions_names__}" | grep -cx "${__function__}")" -gt 1 ]; then
+            printf "%serror: function \"%s\" is defined multiple times\n" "${DANGER}" "${__function__}"
+            exit 1
+        fi
+    done
 
-    _execute=''
-    for _argument in "$@"; do
-        _is_valid=false
-        for _function in $(_get_functions); do
+    if [ $# -lt 1 ]; then _default; exit 0; fi
+
+    __execution_stack__=''
+    for __argument__ in "$@"; do
+        __is_valid__=false
+        for __function__ in $(_get_functions_names "$0"); do
             # get shorthand character
-            _shorthand="$(echo "${_function}" | awk '{$0=substr($0, 1, 1); print}')"
-            if [ "${_argument}" = "${_function}" ] || [ "${_argument}" = "${_shorthand}" ]; then
+            __shorthand__="$(printf '%s' "${__function__}" | awk '{print substr($0,1,1)}')"
+            if [ "${__argument__}" = "${__function__}" ] || [ "${__argument__}" = "${__shorthand__}" ]; then
                 # append argument to the execute stack
-                _execute="${_execute} ${_function}"
-                _is_valid=true
+                __execution_stack__="${__execution_stack__} ${__function__}"
+                __is_valid__=true
                 break
             fi
         done
         # unknown parameters will raise errors
-        if [ "${_is_valid}" = false ]; then
-            printf "${DANGER}error: \"%s\" is not a valid command${NL}" "${_argument}"
+        if [ "${__is_valid__}" = false ]; then
+            printf "${DANGER}error: \"%s\" is not a valid command${NL}" "${__argument__}"
             help
             exit 1
         fi
     done
 
-    for _function in ${_execute}; do
-        eval "${_function}"
+    for __function__ in ${__execution_stack__}; do
+        eval "${__function__}"
     done
 }
 
-_main "$@"
+_kernel "$@"

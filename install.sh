@@ -8,7 +8,7 @@ set -e
 # *
 # * @license GPL
 # * @author  "Matthias Morin" <mat@tangoman.io>
-# * @version 1.0.0
+# * @version 0.2.0
 # * @link    https://github.com/TangoMan75/ide-url-handler
 # */
 
@@ -24,6 +24,7 @@ install() {
         subl \
         vim \
         webstorm \
+        windsurf \
     ;
     do
         if [ "$(command -v ${ide})" ]; then
@@ -53,6 +54,7 @@ uninstall() {
         subl \
         vim \
         webstorm \
+        windsurf \
     ;
     do
         echo_info "rm -f /usr/bin/${ide}-url-handler\n"
@@ -326,6 +328,32 @@ install_webstorm() {
     _render_desktop_shortcut "${title}" "${icon}" "${executable}" "${terminal}"
 }
 
+## Install Windsurf URL handler
+install_windsurf() {
+    if [ "$(_is_root)" = false ]; then
+        echo_error "\"${USER}\" does not own root privileges\n"
+        return 1
+    fi
+
+    if [ ! -d /usr/share/applications/ ]; then
+        echo_error "\"/usr/share/applications/\" folder not found\n"
+        return 1
+    fi
+
+    title='Windsurf'
+    icon=''
+    executable='windsurf'
+    # shellcheck disable=SC2016
+    command='--goto "${file}:${line}"'
+    terminal='false'
+
+    alert_primary "Installing ${title} URL Handler"
+
+    _render_handler_script "${title}" "${executable}" "${command}"
+
+    _render_desktop_shortcut "${title}" "${icon}" "${executable}" "${terminal}"
+}
+
 _render_handler_script() {
     title=$1
     executable=$2
@@ -444,7 +472,7 @@ help() {
 
     echo_warning 'Infos:\n'
     echo_label 10 '  author';  echo_primary '"Matthias Morin" <mat@tangoman.io>\n'
-    echo_label 10 '  version'; echo_primary '1.0.0\n'
+    echo_label 10 '  version'; echo_primary '0.2.0\n'
     echo_label 10 '  link';    echo_primary 'https://github.com/TangoMan75/ide-url-handler\n\n'
 
     echo_warning 'Description:\n'
@@ -469,6 +497,7 @@ help() {
     echo_label 28 '  install_subl';              echo_primary 'Install Sublime Text URL handler\n'
     echo_label 28 '  install_vim';               echo_primary 'Install Vim URL handler\n'
     echo_label 28 '  install_webstorm';          echo_primary 'Install WebStorm URL handler\n'
+    echo_label 28 '  install_windsurf';          echo_primary 'Install Windsurf URL handler\n'
     echo_label 28 '  help';                      echo_primary 'Print this help (default)\n\n'
 }
 
@@ -499,6 +528,7 @@ _main() {
         install_subl)              install_subl;;
         install_vim)               install_vim;;
         install_webstorm)          install_webstorm;;
+        install_windsurf)          install_windsurf;;
         help)                      help;;
         *) echo_danger "error: \"$1\" is not a valid command\n";
         exit 1;;
