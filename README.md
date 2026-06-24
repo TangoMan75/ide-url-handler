@@ -9,7 +9,7 @@
 IDE URL Handler
 ===============
 
-This package installs launchers to open files in **Atom**, **Emacs**, **Nano**, **PhpStorm**, **Pycharm**, **Sublime Text**, **Vim**, **Visual Studio Code** and **WebStorm** at the defined line number, the associated desktop file conforms to the _Desktop Entry Specification_ for use in _Gnome_ and _KDE desktop_ environments.
+This package installs launchers to open files in **Atom**, **Emacs**, **Nano**, **PhpStorm**, **Pycharm**, **Sublime Text**, **Vim**, **Visual Studio Code**, **WebStorm** and **Windsurf** at the defined line number, the associated desktop file conforms to the _Desktop Entry Specification_ for use in _Gnome_ and _KDE desktop_ environments.
 
 ![screenshot](./doc/images/screenshot.png)
 
@@ -53,6 +53,7 @@ $ xdg-open "pycharm://open?url=file:///etc/os-release&line=3"
 $ xdg-open "subl://open?url=file:///etc/os-release&line=3"
 $ xdg-open "vim://open?url=file:///etc/os-release&line=3"
 $ xdg-open "webstorm://open?url=file:///etc/os-release&line=3"
+$ xdg-open "windsurf://open?url=file:///etc/os-release&line=3"
 ```
 
 or
@@ -68,6 +69,7 @@ $ pycharm-url-handler "pycharm://open?url=file:///etc/os-release&line=3"
 $ subl-url-handler "subl://open?url=file:///etc/os-release&line=3"
 $ vim-url-handler "vim://open?url=file:///etc/os-release&line=3"
 $ webstorm-url-handler "webstorm://open?url=file:///etc/os-release&line=3"
+$ windsurf-url-handler "webstorm://open?url=file:///etc/os-release&line=3"
 ```
 
 This alternative syntax matches the format used by PhpStorm 8 for the Macintosh for cross-platform compatibility.
@@ -83,6 +85,7 @@ $ pycharm-community-url-handler "pycharm-community://open?file:///etc/os-release
 $ subl-url-handler "subl://open?file:///etc/os-release&line=3"
 $ vim-url-handler "vim://open?file:///etc/os-release&line=3"
 $ webstorm-url-handler "webstorm://open?file:///etc/os-release&line=3"
+$ windsurf-url-handler "webstorm://open?file:///etc/os-release&line=3"
 ```
 
 🚀 Installation
@@ -103,7 +106,7 @@ Run `sh install.sh` to print help
 $ sh install.sh
 ```
 
-Available commands are: `install` `uninstall` `install_atom` `install_code` `install_emacs` `install_nano` `install_phpstorm` `install_pycharm_community` `install_pycharm` `install_subl` `install_vim` and `help`
+Available commands are: `install` `uninstall` `install_atom` `install_code` `install_emacs` `install_nano` `install_phpstorm` `install_pycharm_community` `install_pycharm` `install_subl` `install_vim` `install_webstorm` `install_windsurf` and `help`
 
 🤖 Commands
 -----------
@@ -163,6 +166,16 @@ $ sudo sh install.sh install_subl
 $ sudo sh install.sh install_vim
 ```
 
+### ⚡ Install WebStorm URL Handler
+```bash
+$ sudo sh install.sh install_webstorm
+```
+
+### ⚡ Install WindSurf URL Handler
+```bash
+$ sudo sh install.sh install_windsurf
+```
+
 ### ⚡ Print this help (default)
 ```bash
 $ sh install.sh help
@@ -201,6 +214,7 @@ Here's a list of pages where you can download popular IDEs for your system :
 - [Download Vim](https://www.vim.org/download.php)
 - [Download Visual Studio Code](https://code.visualstudio.com/download)
 - [Download WebStorm](https://www.jetbrains.com/webstorm/download/)
+- [Download WindSurf](https://docs.windsurf.com/fr/windsurf/getting-started)
 
 🤝 Contributing
 ---------------
@@ -214,7 +228,7 @@ If you want to open an issue, please check first if it was not [reported already
 📜 License
 ----------
 
-Copyrights (c) 2025 &quot;Matthias Morin&quot; &lt;mat@tangoman.io&gt;
+Copyrights (c) 2026 &quot;Matthias Morin&quot; &lt;mat@tangoman.io&gt;
 
 Copyrights (c) 2017 &quot;Stefan Auditor&quot; &lt;stefan.auditor@erdfisch.de&gt;
 
@@ -241,8 +255,6 @@ If you like **IDE URL Handler** please star, follow or tweet about it:
 
 Looking for an experienced Full-Stack Partner ?
 
-Clean code. Clear communication.
-
-From first sketch to final launch, I've got your back.
+🚀 I get your **web applications** off the ground with **PHP** and **JavaScript**
 
 [![tangoman.io](https://img.shields.io/badge/✉️%20Get%20in%20touch%20now%20!-FD9400?style=for-the-badge)](https://tangoman.io)

@@ -5,7 +5,6 @@
 # *
 # * @license MIT
 # * @author  "Matthias Morin" <mat@tangoman.io>
-# * @version 0.1.0
 # */
 
 set -efu -o pipefail
