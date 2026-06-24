@@ -69,7 +69,7 @@ $ pycharm-url-handler "pycharm://open?url=file:///etc/os-release&line=3"
 $ subl-url-handler "subl://open?url=file:///etc/os-release&line=3"
 $ vim-url-handler "vim://open?url=file:///etc/os-release&line=3"
 $ webstorm-url-handler "webstorm://open?url=file:///etc/os-release&line=3"
-$ windsurf-url-handler "webstorm://open?url=file:///etc/os-release&line=3"
+$ windsurf-url-handler "windsurf://open?url=file:///etc/os-release&line=3"
 ```
 
 This alternative syntax matches the format used by PhpStorm 8 for the Macintosh for cross-platform compatibility.
@@ -85,7 +85,7 @@ $ pycharm-community-url-handler "pycharm-community://open?file:///etc/os-release
 $ subl-url-handler "subl://open?file:///etc/os-release&line=3"
 $ vim-url-handler "vim://open?file:///etc/os-release&line=3"
 $ webstorm-url-handler "webstorm://open?file:///etc/os-release&line=3"
-$ windsurf-url-handler "webstorm://open?file:///etc/os-release&line=3"
+$ windsurf-url-handler "windsurf://open?file:///etc/os-release&line=3"
 ```
 
 🚀 Installation
